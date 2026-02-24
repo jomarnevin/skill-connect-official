@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Register() {
-  const [email,setEmail] = useState("");
-  const [password,setPassword] = useState("");
+  const navigate = useNavigate();
+
+  const handleRegister = () => {
+    navigate("/");
+  };
 
   return (
     <div className="flex justify-center items-center h-screen bg-black">
@@ -12,19 +15,20 @@ export default function Register() {
         </h2>
 
         <input
-          className="w-full p-3 bg-black border border-green-600 rounded mb-4"
+          className="w-full p-3 bg-black border border-green-600 rounded mb-4 text-white"
           placeholder="Email"
-          onChange={(e)=>setEmail(e.target.value)}
         />
 
         <input
           type="password"
-          className="w-full p-3 bg-black border border-green-600 rounded mb-6"
+          className="w-full p-3 bg-black border border-green-600 rounded mb-6 text-white"
           placeholder="Password"
-          onChange={(e)=>setPassword(e.target.value)}
         />
 
-        <button className="w-full bg-green-600 hover:bg-green-500 p-3 rounded font-semibold">
+        <button
+          onClick={handleRegister}
+          className="w-full bg-green-600 hover:bg-green-500 p-3 rounded font-semibold transition"
+        >
           Create Account
         </button>
       </div>
